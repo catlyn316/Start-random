@@ -2,7 +2,7 @@ local VERSION = "v0.58" -- 以後只改這裡
 local TITLE_TEXT = "✨ 貓玲的腳本區 ✨ " .. VERSION
 
 local update = TITLE_TEXT .. "已載入"
-local update2 = "更新：加入隨機跳服與跳服自動載入"
+local update2 = "更新：加入隨機跳服與跳服自動載入,飛行,迷你縮小視窗"
 
 
 -- 防止重複執行的檢查 (要放在最前面)
