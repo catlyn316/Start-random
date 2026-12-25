@@ -1,4 +1,7 @@
-local update = "✨ 貓玲的腳本區 ✨ v0.57已載入"
+local VERSION = "v0.57" -- 以後只改這裡
+local TITLE_TEXT = "✨ 貓玲的腳本區 ✨ " .. VERSION
+
+local update = TITLE_TEXT .. "已載入"
 local update2 = "更新：加入物體選擇器"
 
 
@@ -105,7 +108,7 @@ local Title = Instance.new("TextLabel", Frame)
 Title.Size = UDim2.new(1, -80, 0, 50)
 Title.Position = UDim2.new(0, 15, 0, 0)
 Title.BackgroundTransparency = 1
-Title.Text = "✨ 貓玲的腳本區 ✨ v0.57" -- 版本號微調
+Title.Text = TITLE_TEXT
 Title.Font = Enum.Font.GothamBold
 Title.TextSize = 22
 Title.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -203,13 +206,41 @@ Instance.new("UICorner", Content).CornerRadius = UDim.new(0, 10)
 -- 縮小功能的尺寸
 local isMinimized = false
 local fullSize = UDim2.new(0, 450, 0, 350)
-local miniSize = UDim2.new(0, 450, 0, 50)
+local miniSize = UDim2.new(0, 150, 0, 40)
 
 Minimize.MouseButton1Click:Connect(function()
     isMinimized = not isMinimized
     SideBar.Visible = not isMinimized
     Content.Visible = not isMinimized
     Frame.Size = isMinimized and miniSize or fullSize
+
+    if isMinimized then
+        -- 迷你模式：短標題 + 小按鈕
+        Title.Text = "✨貓玲"
+        Title.TextSize = 16
+        Title.Size = UDim2.new(1, -80, 0, 40)
+        Title.Position = UDim2.new(0, 10, 0, 0)
+
+        Close.Size = UDim2.new(0, 30, 0, 30)
+        Close.Position = UDim2.new(1, -35, 0, 5)
+
+        Minimize.Size = UDim2.new(0, 30, 0, 30)
+        Minimize.Position = UDim2.new(1, -70, 0, 5)
+        Minimize.Text = "+"
+    else
+        -- 還原原本樣式
+        Title.Text = TITLE_TEXT
+        Title.TextSize = 22
+        Title.Size = UDim2.new(1, -80, 0, 50)
+        Title.Position = UDim2.new(0, 15, 0, 0)
+
+        Close.Size = UDim2.new(0, 35, 0, 35)
+        Close.Position = UDim2.new(1, -40, 0, 8)
+
+        Minimize.Size = UDim2.new(0, 35, 0, 35)
+        Minimize.Position = UDim2.new(1, -80, 0, 8)
+        Minimize.Text = "─"
+    end
 end)
 
 -- 簡單高亮文字的分區按鈕樣式
